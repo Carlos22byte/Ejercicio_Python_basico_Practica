@@ -1,0 +1,137 @@
+# Diferencia entre atributos y métodos en una clase (POO)
+
+En Programación Orientada a Objetos (POO), los atributos y los métodos son elementos diferentes dentro de una clase.
+
+## Atributos
+
+Los atributos son las características o datos que tiene un objeto. Son variables que almacenan información del objeto.
+
+Ejemplo:
+
+```python
+class Persona:
+
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+```
+
+En este ejemplo, los atributos son:
+
+* `self.nombre`
+* `self.edad`
+
+Estos representan los datos de una persona.
+
+Cuando creamos un objeto:
+
+```python
+persona1 = Persona("Carlos", 22)
+```
+
+El objeto guarda:
+
+```
+persona1
+│
+├── nombre = "Carlos"
+└── edad = 22
+```
+
+---
+
+## Métodos
+
+Los métodos son acciones que puede realizar un objeto. Son funciones que se encuentran dentro de una clase y se crean usando la palabra reservada `def`.
+
+Ejemplo:
+
+```python
+class Persona:
+
+    def saludar(self):
+        print("Hola")
+```
+
+En este caso:
+
+```python
+def saludar(self):
+```
+
+es un método porque representa una acción que puede realizar el objeto.
+
+---
+
+## Ejemplo completo
+
+```python
+class Persona:
+
+    def __init__(self, nombre, edad):
+        self.nombre = nombre      # atributo
+        self.edad = edad          # atributo
+
+    def saludar(self):            # método
+        print(f"Hola, soy {self.nombre}")
+
+    def cumplir_anios(self):      # método
+        self.edad += 1
+```
+
+La clase contiene:
+
+### Atributos:
+
+* `nombre`
+* `edad`
+
+### Métodos:
+
+* `__init__()`
+* `saludar()`
+* `cumplir_anios()`
+
+---
+
+## Ejemplo del mundo real
+
+Imaginemos un carro.
+
+Los atributos son las características del carro:
+
+* Color
+* Marca
+* Modelo
+* Velocidad
+
+Los métodos son las acciones que puede realizar:
+
+* Encender()
+* Apagar()
+* Acelerar()
+* Frenar()
+
+---
+
+## Regla fácil para recordar
+
+* **Atributo = lo que un objeto tiene.**
+* **Método = lo que un objeto puede hacer.**
+
+Cuando veas `def` dentro de una clase, recuerda que estás creando un método, no un atributo.
+
+------------------------------
+al poner un nombre a la class
+------------------------------
+
+* SNAKE_CASE: --> mas recomendado
+toda la letra en minuscula y las palabra con guiones __
+- se usa para: 
+*variables, funcione, Metodos
+
+* MIXED_CASE
+empieza en minuscula y mezcla con mayuscula
+
+* PASCALCASE -- mas recomendado
+cada palabra comienza con mayuscula y no lleva guiones

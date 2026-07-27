@@ -1,0 +1,194 @@
+len -> permite contar cuanto caracteres tiene
+list -> se usa con listas, filtros, tuplas, ect no con resultado 
+de una operacion aritmetica
+
+¿Cuándo usar lambda?
+
+Se suele usar junto con funciones como:
+
+filter() → filtrar elementos.
+map() → transformar cada elemento.
+sorted() → definir cómo ordenar.
+sort() → personalizar el criterio de ordenación.
+max() y min() → indicar por qué criterio buscar el máximo o mínimo.
+
+--------------------------------------------------
+
+¿que es una funcion lambda? 
+* es una funcion anonima es decir una funcion que no tiene nombre
+* pero tambien ayudar a escribir menos codigo pero no siempre es mejor
+opcion por eso es mejor usar DEF
+* porque lambda nos permite tener una funcion una sola vez
+
+# sintaxis
+# lambda parametros: expresion
+
+# funcion como opera lambda
+# lambda
+#    │
+#    ▼
+# lambda x: x * 2
+#        ▲     ▲
+#        │     │
+# #  parámetro  lo que devuelve
+
+
+
+Ejemplo 1:
+* def cuadrado(numero):
+    return numero ** 2
+
+print(cuadrado(5))
+
+
+* CON lambda
+cuadrado = lambda numero: numero ** 2 
+
+¿Que es lo que sucede con esta condicion?
+ cuadrado
+      │
+      ▼
+lambda numero: numero ** 2
+estamos guardando esa funcion dentro de la variable cuadrado
+
+
+* funcion de lambda una sola ves
+lista = [5,1,9,3]
+lista.sort(key=lambda x: x)
+
+--------------------------------
+¿lambda permite ahorrar codigo?
+yes
+Ejemplo / sin lambda
+
+def elevar(numero):
+    return numero ** 2
+prin(elevar(4))
+
+
+/con lambda
+elevar = lambda numero: numero ** 2
+print(elevar(4))
+------------------------------
+
+/*lo que no debes usar lambda
+for
+while
+if completo
+return
+print varias veces
+
+
+
+------------------
+    FILTER
+------------------
+* nos permite filtra datos
+numeros = [1,2,3,4,5,6,7,8]
+pares = filter(lambda numero:numero %2 ==0, numeros)
+prin(list(pares))
+
+/ SIN FILTER
+pares = [ ]
+for numero in numeros:
+    if numero % 2 == 0:
+    pares.append(numero)
+print(pares)
+
+
+------- SINTAXIS
+filter(funcion, iterable)
+
+/ INTERNAMENTE en la lista como hace los parametros
+x = 1
+1 % 2 == 0
+false / esta no permite guardar los datos y los elimina
+
+TRUE
+x = 2
+2 % 2 == 0
+true / esta permite guardar los numeros
+
+--------------
+ULTIMO EJEMPLO 
+--------------
+
+edades = [23,56,12,60,40]
+verifica_Edad = filter(lambda edad: edad >= 18, edades)
+print(list(verifica_Edad))
+
+-----------------------------------------
+¿porque se usa list? 
+porque filter no devuelve directamente una lista
+devuelve un objeto especial llamado iterador
+
+/si no tiene muestra asi: <filter object at 0x000001...>
+/ pero cuando tiene muestra asi: [2,4]
+
+--------- 
+para poder dominar o no saber hay dominar 
+* lambda
+* filter
+* map
+
+
+---------------------
+REGLAS DEL EJERCICIO
+---------------------
+* usa LAMBDA: siempre que se indique
+* Usa FILTER(): cuando el ejercicio lo pida
+* convierte del resultado usando LIST()
+* no uses ciclo FOR si el ejercicio pide usar FILTER()
+
+------------------------
+MODO USAR LAMBDA
+------------------------
+Filter -> permite filtar datoss
+Map -> permite transformar datos
+Sorted -> ordenar datos
+Max -> buscar el mayor segun el criterio
+Min -> buscar el menor segun el criterio
+
+
+
+-------------
+CUANDO SOLO USA FILTER
+----------------------
+porque esta no tiene una funcion corta que es lambda por eso se usa DEF
+
+def nombre_largo(nombre):
+    return len(nombre) > 4
+
+nombres = ["Ana", "Carlos", "Luis", "Pedro", "Maria"]
+
+resultado = filter(nombre_largo, nombres)
+
+print(list(resultado))
+
+
+
+--------------
+solo if dentro de una lista
+-----------------------------
+
+numeros = [2, 5, 7, 10]
+
+# Si es múltiplo de 5 va al cubo, si no, se queda igual
+resultado = [n ** 3 if n % 5 == 0 else n for n in numeros]
+
+print(resultado)  
+# Resultado: [2, 125, 7, 1000]
+
+
+
+----------------
+para que lambda reciba los datos en parametro 
+--------------------
+base = 10
+altura = 5
+
+* y los parametros si hace esta forma cuando tiene dos variables
+area_rectangulo = lambda b,a: (b * a) /2
+
+* se hace de esta forma con los parametros
+print("resultado el area rectangulo: ", area_rectangulo(base, altura)) 
